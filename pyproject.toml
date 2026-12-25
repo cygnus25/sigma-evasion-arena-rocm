@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sigma-evasion-arena"
+version = "0.1.0"
+description = "Offline purple-team detection engineering benchmark: SigmaHQ rule brittleness audit & LLM-assisted rule hardening verified via pySigma + SQLite against Win2022 AD benign telemetry"
+requires-python = ">=3.10"
+dependencies = [
+    "pyyaml>=6.0",
+    "pysigma>=2.0",
+    "pysigma-backend-sqlite>=2.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

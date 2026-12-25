@@ -1,0 +1,11 @@
+real_data/
+data/
+.pydeps/
+.venv/
+__pycache__/
+*.pyc
+*.evtx
+*.zip
+*.tgz
+.pytest_cache/
+*.egg-info/
