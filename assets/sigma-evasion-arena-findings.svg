@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 440" width="1120" height="440" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+<rect width="1120" height="440" rx="12" fill="#0c0e14" stroke="#1e2638" stroke-width="1.5"/>
+<text x="28" y="36" fill="#e2e8f0" font-size="18" font-weight="700">Sigma Evasion Arena: Real SigmaHQ Brittleness &amp; CI-Gated Hardening</text>
+<text x="28" y="56" fill="#8b98b1" font-size="11.5">20 active SigmaHQ process_creation rules | 299 real OTRF+EVTX attacks | 500 Win2022 AD benign events | MI300X (ROCm 10.2)</text>
+
+<rect x="28" y="76" width="510" height="336" rx="10" fill="#111521" stroke="#1e2638"/>
+<text x="48" y="104" fill="#e2e8f0" font-size="13.5" font-weight="700">A. SigmaHQ Baseline Evasion Rate (%) by Transform</text>
+<text x="48" y="122" fill="#8b98b1" font-size="10.2">Higher bar = more brittle (offline pySigma + SQLite, 38 matched pairs)</text>
+
+<text x="202" y="168" fill="#e2e8f0" font-size="10.5" text-anchor="end">renamed_binary_path</text>
+<rect x="214" y="150" width="230" height="26" rx="4" fill="#182032"/>
+<rect x="214" y="150" width="127.2" height="26" rx="4" fill="#f87171"/>
+<text x="452" y="167" fill="#f87171" font-size="10" font-weight="700">55.3%</text>
+<text x="216" y="190" fill="#8b98b1" font-size="9.0">17/38 caught even with OriginalFileName kept</text>
+
+<text x="202" y="222" fill="#e2e8f0" font-size="10.5" text-anchor="end">flag_quoting</text>
+<rect x="214" y="204" width="230" height="26" rx="4" fill="#182032"/>
+<rect x="214" y="204" width="78.7" height="26" rx="4" fill="#fbbf24"/>
+<text x="452" y="221" fill="#fbbf24" font-size="10" font-weight="700">34.2%</text>
+<text x="216" y="244" fill="#8b98b1" font-size="9.0">25/38 caught (quoted Windows CLI args)</text>
+
+<text x="202" y="276" fill="#e2e8f0" font-size="10.5" text-anchor="end">arg_reordering</text>
+<rect x="214" y="258" width="230" height="26" rx="4" fill="#182032"/>
+<rect x="214" y="258" width="30.4" height="26" rx="4" fill="#7aa2f7"/>
+<text x="452" y="275" fill="#7aa2f7" font-size="10" font-weight="700">13.2%</text>
+<text x="216" y="298" fill="#8b98b1" font-size="9.0">33/38 caught (reordered flags)</text>
+
+<text x="202" y="330" fill="#e2e8f0" font-size="10.5" text-anchor="end">extra_whitespace</text>
+<rect x="214" y="312" width="230" height="26" rx="4" fill="#182032"/>
+<rect x="214" y="312" width="6.0" height="26" rx="4" fill="#22d3ee"/>
+<text x="452" y="329" fill="#22d3ee" font-size="10" font-weight="700">2.6%</text>
+<text x="216" y="352" fill="#8b98b1" font-size="9.0">37/38 caught | mixed_casing: 0.0% evasion (38/38)</text>
+
+<text x="48" y="394" fill="#8b98b1" font-size="9.2">Baseline overall: 100.0% orig recall | 77.0% variant recall (23.0% evasion) | 0.00% Win2022 FPR.</text>
+
+<rect x="562" y="76" width="530" height="336" rx="10" fill="#111521" stroke="#1e2638"/>
+<text x="582" y="104" fill="#e2e8f0" font-size="13.5" font-weight="700">B. Blue LLM Hardening: Raw vs. CI-Gated Recall (%)</text>
+<text x="582" y="122" fill="#8b98b1" font-size="10.2">Ungated LLM edits break rules; CI gate harvests verified wins only</text>
+<rect x="582" y="136" width="10" height="10" rx="2" fill="#f87171"/><text x="598" y="145" fill="#8b98b1" font-size="9.4">Raw ungated variant recall</text>
+<rect x="764" y="136" width="10" height="10" rx="2" fill="#4ade80"/><text x="780" y="145" fill="#8b98b1" font-size="9.4">CI-gated variant recall</text>
+
+<line x1="612" y1="338" x2="1068" y2="338" stroke="#1e2638" stroke-dasharray="3,3"/>
+<text x="606" y="342" fill="#8b98b1" font-size="9.5" text-anchor="end">0%</text>
+<line x1="612" y1="293" x2="1068" y2="293" stroke="#1e2638" stroke-dasharray="3,3"/>
+<text x="606" y="297" fill="#8b98b1" font-size="9.5" text-anchor="end">25%</text>
+<line x1="612" y1="248" x2="1068" y2="248" stroke="#1e2638" stroke-dasharray="3,3"/>
+<text x="606" y="252" fill="#8b98b1" font-size="9.5" text-anchor="end">50%</text>
+<line x1="612" y1="203" x2="1068" y2="203" stroke="#1e2638" stroke-dasharray="3,3"/>
+<text x="606" y="207" fill="#8b98b1" font-size="9.5" text-anchor="end">75%</text>
+<line x1="612" y1="158" x2="1068" y2="158" stroke="#1e2638" stroke-dasharray="3,3"/>
+<text x="606" y="162" fill="#8b98b1" font-size="9.5" text-anchor="end">100%</text>
+
+<line x1="612" y1="199.4" x2="1068" y2="199.4" stroke="#fbbf24" stroke-dasharray="5,4" stroke-width="1.2"/>
+<text x="1066" y="194.4" fill="#fbbf24" font-size="8.6" text-anchor="end">SigmaHQ baseline 77.0%</text>
+
+<rect x="652" y="290.3" width="40" height="47.7" rx="4" fill="#f87171"/><text x="672" y="284.3" fill="#f87171" font-size="9.4" font-weight="700" text-anchor="middle">26.5%</text>
+<rect x="698" y="203.0" width="40" height="135.0" rx="4" fill="#7aa2f7"/><text x="718" y="197.0" fill="#7aa2f7" font-size="9.4" font-weight="700" text-anchor="middle">75.0%</text>
+<text x="695" y="357" fill="#e2e8f0" font-size="10.4" font-weight="700" text-anchor="middle">Qwen2.5-7B</text>
+<text x="695" y="371" fill="#8b98b1" font-size="8.5" text-anchor="middle">SQL 45% | 5/20 acc</text>
+
+<rect x="798" y="244.4" width="40" height="93.6" rx="4" fill="#f87171"/><text x="818" y="238.4" fill="#f87171" font-size="9.4" font-weight="700" text-anchor="middle">52.0%</text>
+<rect x="844" y="197.6" width="40" height="140.4" rx="4" fill="#4ade80"/><text x="864" y="191.6" fill="#4ade80" font-size="9.4" font-weight="700" text-anchor="middle">78.0%</text>
+<text x="841" y="357" fill="#e2e8f0" font-size="10.4" font-weight="700" text-anchor="middle">Qwen2.5-32B</text>
+<text x="841" y="371" fill="#8b98b1" font-size="8.5" text-anchor="middle">SQL 85% | 6/20 acc</text>
+
+<rect x="944" y="260.6" width="40" height="77.4" rx="4" fill="#f87171"/><text x="964" y="254.6" fill="#f87171" font-size="9.4" font-weight="700" text-anchor="middle">43.0%</text>
+<rect x="990" y="191.3" width="40" height="146.7" rx="4" fill="#4ade80"/><text x="1010" y="185.3" fill="#4ade80" font-size="9.4" font-weight="700" text-anchor="middle">81.5%</text>
+<text x="987" y="357" fill="#e2e8f0" font-size="10.4" font-weight="700" text-anchor="middle">Qwen2.5-72B</text>
+<text x="987" y="371" fill="#4ade80" font-size="8.5" font-weight="700" text-anchor="middle">SQL 90% | 7/20 acc</text>
+
+<text x="582" y="396" fill="#8b98b1" font-size="8.9">72B standout: schtasks_creation.yml 40% -&gt; 100% (0.0% FPR); anti-cheat blocked 50% shortcut edits.</text>
+</svg>

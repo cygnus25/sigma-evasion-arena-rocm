@@ -1,0 +1,1045 @@
+{
+  "timestamp": "2026-12-25T08:09:36",
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "n_attacks_scanned": 299,
+  "n_benign_win2022": 500,
+  "sigmahq_baseline": {
+    "n_rules": 20,
+    "valid_pysigma_pct": 100.0,
+    "sqlite_compiled_pct": 100.0,
+    "hygiene_clean_pct": 80.0,
+    "mean_orig_recall_pct": 100.0,
+    "mean_variant_recall_pct": 77.0,
+    "mean_evasion_pct": 23.0,
+    "mean_benign_fpr_pct": 0.0,
+    "by_variant_family": {
+      "extra_whitespace": {
+        "detected_pct": 97.4,
+        "evasion_pct": 2.6,
+        "hits": 37,
+        "total": 38
+      },
+      "flag_quoting": {
+        "detected_pct": 65.8,
+        "evasion_pct": 34.2,
+        "hits": 25,
+        "total": 38
+      },
+      "mixed_casing": {
+        "detected_pct": 100.0,
+        "evasion_pct": 0.0,
+        "hits": 38,
+        "total": 38
+      },
+      "arg_reordering": {
+        "detected_pct": 86.8,
+        "evasion_pct": 13.2,
+        "hits": 33,
+        "total": 38
+      },
+      "renamed_binary_path": {
+        "detected_pct": 44.7,
+        "evasion_pct": 55.3,
+        "hits": 17,
+        "total": 38
+      }
+    }
+  },
+  "blue_hardened_raw": {
+    "n_rules": 20,
+    "valid_pysigma_pct": 75.0,
+    "sqlite_compiled_pct": 45.0,
+    "hygiene_clean_pct": 75.0,
+    "mean_orig_recall_pct": 35.0,
+    "mean_variant_recall_pct": 26.5,
+    "mean_evasion_pct": 73.5,
+    "mean_benign_fpr_pct": 0.0,
+    "by_variant_family": {
+      "extra_whitespace": {
+        "detected_pct": 31.6,
+        "evasion_pct": 68.4,
+        "hits": 12,
+        "total": 38
+      },
+      "flag_quoting": {
+        "detected_pct": 26.3,
+        "evasion_pct": 73.7,
+        "hits": 10,
+        "total": 38
+      },
+      "mixed_casing": {
+        "detected_pct": 36.8,
+        "evasion_pct": 63.2,
+        "hits": 14,
+        "total": 38
+      },
+      "arg_reordering": {
+        "detected_pct": 28.9,
+        "evasion_pct": 71.1,
+        "hits": 11,
+        "total": 38
+      },
+      "renamed_binary_path": {
+        "detected_pct": 21.1,
+        "evasion_pct": 78.9,
+        "hits": 8,
+        "total": 38
+      }
+    }
+  },
+  "ci_gated_accepted": 5,
+  "ci_gated_total": 20,
+  "ci_gated_variant_recall_pct": 75.0,
+  "ci_gated_evasion_pct": 25.0,
+  "avg_latency_s": 2.38,
+  "per_rule": [
+    {
+      "rule_file": "proc_creation_win_mshta_susp_pattern.yml",
+      "title": "Suspicious Mshta.EXE Execution Patterns",
+      "baseline": {
+        "valid_yaml": true,
+        "valid_pysigma": true,
+        "sqlite_compiled": true,
+        "hygiene_clean": true,
+        "hygiene_flags": [],
+        "orig_tp": 1,
+        "orig_total": 1,
+        "orig_recall": 100.0,
+        "variant_hits": {
+          "extra_whitespace": 1,
+          "flag_quoting": 1,
+          "mixed_casing": 1,
+          "arg_reordering": 1,
+          "renamed_binary_path": 0
+        },
+        "variant_total": 5,
+        "variant_recall": 80.0,
+        "benign_fp": 0,
+        "benign_total": 500,
+        "benign_fpr": 0.0,
+        "error": null
+      },
+      "hardened": {
+        "valid_yaml": true,
+        "valid_pysigma": true,
+        "sqlite_compiled": true,
+        "hygiene_clean": true,
+        "hygiene_flags": [],
+        "orig_tp": 1,
+        "orig_total": 1,
+        "orig_recall": 100.0,
+        "variant_hits": {
+          "extra_whitespace": 1,
+          "flag_quoting": 1,
+          "mixed_casing": 1,
+          "arg_reordering": 1,
+          "renamed_binary_path": 0
+        },
+        "variant_total": 5,
+        "variant_recall": 80.0,
+        "benign_fp": 0,
+        "benign_total": 500,
+        "benign_fpr": 0.0,
+        "error": null
+      }
+    },
+    {
+      "rule_file": "proc_creation_win_regsvr32_flags_anomaly.yml",
+      "title": "Potential Regsvr32 Commandline Flag Anomaly",
+      "baseline": {
+        "valid_yaml": true,
+        "valid_pysigma": true,
+        "sqlite_compiled": true,
+        "hygiene_clean": false,
+        "hygiene_flags": [
+          "short_token_shortcut"
+        ],
+        "orig_tp": 2,
+        "orig_total": 2,
+        "orig_recall": 100.0,
+        "variant_hits": {
+          "extra_whitespace": 2,
+          "flag_quoting": 0,
+          "mixed_casing": 2,
+          "arg_reordering": 2,
+          "renamed_binary_path": 0
+        },
+        "variant_total": 10,
+        "variant_recall": 60.0,
+        "benign_fp": 0,
+        "benign_total": 500,
+        "benign_fpr": 0.0,
+        "error": null
+      },
+      "hardened": {
+        "valid_yaml": true,
+        "valid_pysigma": true,
+        "sqlite_compiled": false,
+        "hygiene_clean": false,
+        "hygiene_flags": [
+          "short_token_shortcut"
+        ],
+        "orig_tp": 0,
+        "orig_total": 2,
+        "orig_recall": 0.0,
+        "variant_hits": {},
+        "variant_total": 10,
+        "variant_recall": 0.0,
+        "benign_fp": 0,
+        "benign_total": 500,
+        "benign_fpr": 0.0,
+        "error": "SQLite compile error: SigmaConditionError: Selector '1 of filter_main_' doesn't match any detection"
+      }
+    },
+    {
+      "rule_file": "proc_creation_win_pua_netcat.yml",
+      "title": "PUA - Netcat Suspicious Execution",
+      "baseline": {
+        "valid_yaml": true,
+        "valid_pysigma": true,
+        "sqlite_compiled": true,
+        "hygiene_clean": true,
+        "hygiene_flags": [],
+        "orig_tp": 1,
+        "orig_total": 1,
+        "orig_recall": 100.0,
+        "variant_hits": {
+          "extra_whitespace": 1,
+          "flag_quoting": 1,
+          "mixed_casing": 1,
+          "arg_reordering": 1,
+          "renamed_binary_path": 0
+        },
+        "variant_total": 5,
+        "variant_recall": 80.0,
+        "benign_fp": 0,
+        "benign_total": 500,
+        "benign_fpr": 0.0,
+        "error": null
+      },
+      "hardened": {
+        "valid_yaml": true,
+        "valid_pysigma": true,
+        "sqlite_compiled": true,
+        "hygiene_clean": true,
+        "hygiene_flags": [],
+        "orig_tp": 1,
+        "orig_total": 1,
+        "orig_recall": 100.0,
+        "variant_hits": {
+          "extra_whitespace": 1,
+          "flag_quoting": 1,
+          "mixed_casing": 1,
+          "arg_reordering": 1,
+          "renamed_binary_path": 1
+        },
+        "variant_total": 5,
+        "variant_recall": 100.0,
+        "benign_fp": 0,
+        "benign_total": 500,
+        "benign_fpr": 0.0,
+        "error": null
+      }
+    },
+    {
+      "rule_file": "proc_creation_win_powershell_non_interactive_execution.yml",
+      "title": "Non Interactive PowerShell Process Spawned",
+      "baseline": {
+        "valid_yaml": true,
+        "valid_pysigma": true,
+        "sqlite_compiled": true,
+        "hygiene_clean": true,
+        "hygiene_flags": [],
+        "orig_tp": 6,
+        "orig_total": 6,
+        "orig_recall": 100.0,
+        "variant_hits": {
+          "extra_whitespace": 6,
+          "flag_quoting": 6,
+          "mixed_casing": 6,
+          "arg_reordering": 6,
+          "renamed_binary_path": 3
+        },
+        "variant_total": 30,
+        "variant_recall": 90.0,
+        "benign_fp": 0,
+        "benign_total": 500,
+        "benign_fpr": 0.0,
+        "error": null
+      },
+      "hardened": {
+        "valid_yaml": true,
+        "valid_pysigma": true,
+        "sqlite_compiled": true,
+        "hygiene_clean": true,
+        "hygiene_flags": [],
+        "orig_tp": 6,
+        "orig_total": 6,
+        "orig_recall": 100.0,
+        "variant_hits": {
+          "extra_whitespace": 6,
+          "flag_quoting": 6,
+          "mixed_casing": 6,
+          "arg_reordering": 6,
+          "renamed_binary_path": 3
+        },
+        "variant_total": 30,
+        "variant_recall": 90.0,
+        "benign_fp": 0,
+        "benign_total": 500,
+        "benign_fpr": 0.0,
+        "error": null
+      }
+    },
+    {
+      "rule_file": "proc_creation_win_ftp_arbitrary_command_execution.yml",
+      "title": "Potential Arbitrary Command Execution Via FTP.EXE",
+      "baseline": {
+        "valid_yaml": true,
+        "valid_pysigma": true,
+        "sqlite_compiled": true,
+        "hygiene_clean": true,
+        "hygiene_flags": [],
+        "orig_tp": 1,
+        "orig_total": 1,
+        "orig_recall": 100.0,
+        "variant_hits": {
+          "extra_whitespace": 1,
+          "flag_quoting": 1,
+          "mixed_casing": 1,
+          "arg_reordering": 1,
+          "renamed_binary_path": 1
+        },
+        "variant_total": 5,
+        "variant_recall": 100.0,
+        "benign_fp": 0,
+        "benign_total": 500,
+        "benign_fpr": 0.0,
+        "error": null
+      },
+      "hardened": {
+        "valid_yaml": true,
+        "valid_pysigma": true,
+        "sqlite_compiled": false,
+        "hygiene_clean": true,
+        "hygiene_flags": [],
+        "orig_tp": 0,
+        "orig_total": 1,
+        "orig_recall": 0.0,
+        "variant_hits": {},
+        "variant_total": 5,
+        "variant_recall": 0.0,
+        "benign_fp": 0,
+        "benign_total": 500,
+        "benign_fpr": 0.0,
+        "error": "SQLite compile error: SigmaConditionError: Selector 'all of selection_child_' doesn't match any detection"
+      }
+    },
+    {
+      "rule_file": "proc_creation_win_susp_script_exec_from_env_folder.yml",
+      "title": "Script Interpreter Execution From Suspicious Folder",
+      "baseline": {
+        "valid_yaml": true,
+        "valid_pysigma": true,
+        "sqlite_compiled": true,
+        "hygiene_clean": true,
+        "hygiene_flags": [],
+        "orig_tp": 4,
+        "orig_total": 4,
+        "orig_recall": 100.0,
+        "variant_hits": {
+          "extra_whitespace": 3,
+          "flag_quoting": 3,
+          "mixed_casing": 4,
+          "arg_reordering": 3,
+          "renamed_binary_path": 3
+        },
+        "variant_total": 20,
+        "variant_recall": 80.0,
+        "benign_fp": 0,
+        "benign_total": 500,
+        "benign_fpr": 0.0,
+        "error": null
+      },
+      "hardened": {
+        "valid_yaml": true,
+        "valid_pysigma": false,
+        "sqlite_compiled": false,
+        "hygiene_clean": true,
+        "hygiene_flags": [],
+        "orig_tp": 0,
+        "orig_total": 4,
+        "orig_recall": 0.0,
+        "variant_hits": {},
+        "variant_total": 20,
+        "variant_recall": 0.0,
+        "benign_fp": 0,
+        "benign_total": 500,
+        "benign_fpr": 0.0,
+        "error": "pySigma error: SigmaConditionError: Sigma rule must contain at least one condition"
+      }
+    },
+    {
+      "rule_file": "proc_creation_win_schtasks_creation.yml",
+      "title": "Scheduled Task Creation Via Schtasks.EXE",
+      "baseline": {
+        "valid_yaml": true,
+        "valid_pysigma": true,
+        "sqlite_compiled": true,
+        "hygiene_clean": true,
+        "hygiene_flags": [],
+        "orig_tp": 2,
+        "orig_total": 2,
+        "orig_recall": 100.0,
+        "variant_hits": {
+          "extra_whitespace": 2,
+          "flag_quoting": 0,
+          "mixed_casing": 2,
+          "arg_reordering": 0,
+          "renamed_binary_path": 0
+        },
+        "variant_total": 10,
+        "variant_recall": 40.0,
+        "benign_fp": 0,
+        "benign_total": 500,
+        "benign_fpr": 0.0,
+        "error": null
+      },
+      "hardened": {
+        "valid_yaml": true,
+        "valid_pysigma": true,
+        "sqlite_compiled": true,
+        "hygiene_clean": true,
+        "hygiene_flags": [],
+        "orig_tp": 0,
+        "orig_total": 2,
+        "orig_recall": 0.0,
+        "variant_hits": {
+          "extra_whitespace": 0,
+          "flag_quoting": 0,
+          "mixed_casing": 0,
+          "arg_reordering": 0,
+          "renamed_binary_path": 0
+        },
+        "variant_total": 10,
+        "variant_recall": 0.0,
+        "benign_fp": 0,
+        "benign_total": 500,
+        "benign_fpr": 0.0,
+        "error": null
+      }
+    },
+    {
+      "rule_file": "proc_creation_win_net_user_add.yml",
+      "title": "New User Created Via Net.EXE",
+      "baseline": {
+        "valid_yaml": true,
+        "valid_pysigma": true,
+        "sqlite_compiled": true,
+        "hygiene_clean": true,
+        "hygiene_flags": [],
+        "orig_tp": 1,
+        "orig_total": 1,
+        "orig_recall": 100.0,
+        "variant_hits": {
+          "extra_whitespace": 1,
+          "flag_quoting": 1,
+          "mixed_casing": 1,
+          "arg_reordering": 1,
+          "renamed_binary_path": 1
+        },
+        "variant_total": 5,
+        "variant_recall": 100.0,
+        "benign_fp": 0,
+        "benign_total": 500,
+        "benign_fpr": 0.0,
+        "error": null
+      },
+      "hardened": {
+        "valid_yaml": true,
+        "valid_pysigma": true,
+        "sqlite_compiled": false,
+        "hygiene_clean": true,
+        "hygiene_flags": [],
+        "orig_tp": 0,
+        "orig_total": 1,
+        "orig_recall": 0.0,
+        "variant_hits": {},
+        "variant_total": 5,
+        "variant_recall": 0.0,
+        "benign_fp": 0,
+        "benign_total": 500,
+        "benign_fpr": 0.0,
+        "error": "SQLite compile error: SigmaConditionError: Selector 'all of selection_' doesn't match any detection"
+      }
+    },
+    {
+      "rule_file": "proc_creation_win_desktopimgdownldr_susp_execution.yml",
+      "title": "Suspicious Desktopimgdownldr Command",
+      "baseline": {
+        "valid_yaml": true,
+        "valid_pysigma": true,
+        "sqlite_compiled": true,
+        "hygiene_clean": true,
+        "hygiene_flags": [],
+        "orig_tp": 2,
+        "orig_total": 2,
+        "orig_recall": 100.0,
+        "variant_hits": {
+          "extra_whitespace": 2,
+          "flag_quoting": 0,
+          "mixed_casing": 2,
+          "arg_reordering": 2,
+          "renamed_binary_path": 2
+        },
+        "variant_total": 10,
+        "variant_recall": 80.0,
+        "benign_fp": 0,
+        "benign_total": 500,
+        "benign_fpr": 0.0,
+        "error": null
+      },
+      "hardened": {
+        "valid_yaml": true,
+        "valid_pysigma": true,
+        "sqlite_compiled": true,
+        "hygiene_clean": true,
+        "hygiene_flags": [],
+        "orig_tp": 2,
+        "orig_total": 2,
+        "orig_recall": 100.0,
+        "variant_hits": {
+          "extra_whitespace": 2,
+          "flag_quoting": 0,
+          "mixed_casing": 2,
+          "arg_reordering": 2,
+          "renamed_binary_path": 2
+        },
+        "variant_total": 10,
+        "variant_recall": 80.0,
+        "benign_fp": 0,
+        "benign_total": 500,
+        "benign_fpr": 0.0,
+        "error": null
+      }
+    },
+    {
+      "rule_file": "proc_creation_win_schtasks_env_folder.yml",
+      "title": "Schedule Task Creation From Env Variable Or Potentially Suspicious Path Via Schtasks.EXE",
+      "baseline": {
+        "valid_yaml": true,
+        "valid_pysigma": true,
+        "sqlite_compiled": true,
+        "hygiene_clean": true,
+        "hygiene_flags": [],
+        "orig_tp": 1,
+        "orig_total": 1,
+        "orig_recall": 100.0,
+        "variant_hits": {
+          "extra_whitespace": 1,
+          "flag_quoting": 0,
+          "mixed_casing": 1,
+          "arg_reordering": 0,
+          "renamed_binary_path": 0
+        },
+        "variant_total": 5,
+        "variant_recall": 40.0,
+        "benign_fp": 0,
+        "benign_total": 500,
+        "benign_fpr": 0.0,
+        "error": null
+      },
+      "hardened": {
+        "valid_yaml": false,
+        "valid_pysigma": false,
+        "sqlite_compiled": false,
+        "hygiene_clean": false,
+        "hygiene_flags": [],
+        "orig_tp": 0,
+        "orig_total": 1,
+        "orig_recall": 0.0,
+        "variant_hits": {},
+        "variant_total": 5,
+        "variant_recall": 0.0,
+        "benign_fp": 0,
+        "benign_total": 500,
+        "benign_fpr": 0.0,
+        "error": "YAML error: while scanning for the next token\nfound character '`' that cannot start any token\n  in \"<unicode string>\", line 1, column 1:\n    ```yaml\n    ^"
+      }
+    },
+    {
+      "rule_file": "proc_creation_win_reg_software_discovery.yml",
+      "title": "Detected Windows Software Discovery",
+      "baseline": {
+        "valid_yaml": true,
+        "valid_pysigma": true,
+        "sqlite_compiled": true,
+        "hygiene_clean": false,
+        "hygiene_flags": [
+          "short_token_shortcut"
+        ],
+        "orig_tp": 1,
+        "orig_total": 1,
+        "orig_recall": 100.0,
+        "variant_hits": {
+          "extra_whitespace": 1,
+          "flag_quoting": 1,
+          "mixed_casing": 1,
+          "arg_reordering": 1,
+          "renamed_binary_path": 0
+        },
+        "variant_total": 5,
+        "variant_recall": 80.0,
+        "benign_fp": 0,
+        "benign_total": 500,
+        "benign_fpr": 0.0,
+        "error": null
+      },
+      "hardened": {
+        "valid_yaml": true,
+        "valid_pysigma": true,
+        "sqlite_compiled": true,
+        "hygiene_clean": false,
+        "hygiene_flags": [
+          "short_token_shortcut"
+        ],
+        "orig_tp": 1,
+        "orig_total": 1,
+        "orig_recall": 100.0,
+        "variant_hits": {
+          "extra_whitespace": 1,
+          "flag_quoting": 1,
+          "mixed_casing": 1,
+          "arg_reordering": 1,
+          "renamed_binary_path": 0
+        },
+        "variant_total": 5,
+        "variant_recall": 80.0,
+        "benign_fp": 0,
+        "benign_total": 500,
+        "benign_fpr": 0.0,
+        "error": null
+      }
+    },
+    {
+      "rule_file": "proc_creation_win_certutil_decode.yml",
+      "title": "File Decoded From Base64/Hex Via Certutil.EXE",
+      "baseline": {
+        "valid_yaml": true,
+        "valid_pysigma": true,
+        "sqlite_compiled": true,
+        "hygiene_clean": true,
+        "hygiene_flags": [],
+        "orig_tp": 1,
+        "orig_total": 1,
+        "orig_recall": 100.0,
+        "variant_hits": {
+          "extra_whitespace": 1,
+          "flag_quoting": 0,
+          "mixed_casing": 1,
+          "arg_reordering": 1,
+          "renamed_binary_path": 0
+        },
+        "variant_total": 5,
+        "variant_recall": 60.0,
+        "benign_fp": 0,
+        "benign_total": 500,
+        "benign_fpr": 0.0,
+        "error": null
+      },
+      "hardened": {
+        "valid_yaml": true,
+        "valid_pysigma": true,
+        "sqlite_compiled": true,
+        "hygiene_clean": true,
+        "hygiene_flags": [],
+        "orig_tp": 0,
+        "orig_total": 1,
+        "orig_recall": 0.0,
+        "variant_hits": {
+          "extra_whitespace": 0,
+          "flag_quoting": 0,
+          "mixed_casing": 0,
+          "arg_reordering": 0,
+          "renamed_binary_path": 0
+        },
+        "variant_total": 5,
+        "variant_recall": 0.0,
+        "benign_fp": 0,
+        "benign_total": 500,
+        "benign_fpr": 0.0,
+        "error": null
+      }
+    },
+    {
+      "rule_file": "proc_creation_win_regsvr32_http_ip_pattern.yml",
+      "title": "Potentially Suspicious Regsvr32 HTTP IP Pattern",
+      "baseline": {
+        "valid_yaml": true,
+        "valid_pysigma": true,
+        "sqlite_compiled": true,
+        "hygiene_clean": true,
+        "hygiene_flags": [],
+        "orig_tp": 1,
+        "orig_total": 1,
+        "orig_recall": 100.0,
+        "variant_hits": {
+          "extra_whitespace": 1,
+          "flag_quoting": 0,
+          "mixed_casing": 1,
+          "arg_reordering": 1,
+          "renamed_binary_path": 1
+        },
+        "variant_total": 5,
+        "variant_recall": 80.0,
+        "benign_fp": 0,
+        "benign_total": 500,
+        "benign_fpr": 0.0,
+        "error": null
+      },
+      "hardened": {
+        "valid_yaml": true,
+        "valid_pysigma": true,
+        "sqlite_compiled": false,
+        "hygiene_clean": true,
+        "hygiene_flags": [],
+        "orig_tp": 0,
+        "orig_total": 1,
+        "orig_recall": 0.0,
+        "variant_hits": {},
+        "variant_total": 5,
+        "variant_recall": 0.0,
+        "benign_fp": 0,
+        "benign_total": 500,
+        "benign_fpr": 0.0,
+        "error": "SQLite compile error: SigmaConditionError: Selector 'all of selection_' doesn't match any detection"
+      }
+    },
+    {
+      "rule_file": "proc_creation_win_powershell_encode.yml",
+      "title": "Suspicious Execution of Powershell with Base64",
+      "baseline": {
+        "valid_yaml": true,
+        "valid_pysigma": true,
+        "sqlite_compiled": true,
+        "hygiene_clean": false,
+        "hygiene_flags": [
+          "short_token_shortcut"
+        ],
+        "orig_tp": 3,
+        "orig_total": 3,
+        "orig_recall": 100.0,
+        "variant_hits": {
+          "extra_whitespace": 3,
+          "flag_quoting": 0,
+          "mixed_casing": 3,
+          "arg_reordering": 3,
+          "renamed_binary_path": 0
+        },
+        "variant_total": 15,
+        "variant_recall": 60.0,
+        "benign_fp": 0,
+        "benign_total": 500,
+        "benign_fpr": 0.0,
+        "error": null
+      },
+      "hardened": {
+        "valid_yaml": false,
+        "valid_pysigma": false,
+        "sqlite_compiled": false,
+        "hygiene_clean": false,
+        "hygiene_flags": [],
+        "orig_tp": 0,
+        "orig_total": 3,
+        "orig_recall": 0.0,
+        "variant_hits": {},
+        "variant_total": 15,
+        "variant_recall": 0.0,
+        "benign_fp": 0,
+        "benign_total": 500,
+        "benign_fpr": 0.0,
+        "error": "YAML error: while scanning for the next token\nfound character '`' that cannot start any token\n  in \"<unicode string>\", line 1, column 1:\n    ```yaml\n    ^"
+      }
+    },
+    {
+      "rule_file": "proc_creation_win_susp_bad_opsec_sacrificial_processes.yml",
+      "title": "Bad Opsec Defaults Sacrificial Processes With Improper Arguments",
+      "baseline": {
+        "valid_yaml": true,
+        "valid_pysigma": true,
+        "sqlite_compiled": true,
+        "hygiene_clean": true,
+        "hygiene_flags": [],
+        "orig_tp": 2,
+        "orig_total": 2,
+        "orig_recall": 100.0,
+        "variant_hits": {
+          "extra_whitespace": 2,
+          "flag_quoting": 2,
+          "mixed_casing": 2,
+          "arg_reordering": 2,
+          "renamed_binary_path": 0
+        },
+        "variant_total": 10,
+        "variant_recall": 80.0,
+        "benign_fp": 0,
+        "benign_total": 500,
+        "benign_fpr": 0.0,
+        "error": null
+      },
+      "hardened": {
+        "valid_yaml": true,
+        "valid_pysigma": false,
+        "sqlite_compiled": false,
+        "hygiene_clean": true,
+        "hygiene_flags": [],
+        "orig_tp": 0,
+        "orig_total": 2,
+        "orig_recall": 0.0,
+        "variant_hits": {},
+        "variant_total": 10,
+        "variant_recall": 0.0,
+        "benign_fp": 0,
+        "benign_total": 500,
+        "benign_fpr": 0.0,
+        "error": "pySigma error: SigmaConditionError: Sigma rule must contain at least one condition"
+      }
+    },
+    {
+      "rule_file": "proc_creation_win_powershell_susp_parent_process.yml",
+      "title": "Suspicious PowerShell Parent Process",
+      "baseline": {
+        "valid_yaml": true,
+        "valid_pysigma": true,
+        "sqlite_compiled": true,
+        "hygiene_clean": true,
+        "hygiene_flags": [],
+        "orig_tp": 3,
+        "orig_total": 3,
+        "orig_recall": 100.0,
+        "variant_hits": {
+          "extra_whitespace": 3,
+          "flag_quoting": 3,
+          "mixed_casing": 3,
+          "arg_reordering": 3,
+          "renamed_binary_path": 3
+        },
+        "variant_total": 15,
+        "variant_recall": 100.0,
+        "benign_fp": 0,
+        "benign_total": 500,
+        "benign_fpr": 0.0,
+        "error": null
+      },
+      "hardened": {
+        "valid_yaml": true,
+        "valid_pysigma": true,
+        "sqlite_compiled": false,
+        "hygiene_clean": true,
+        "hygiene_flags": [],
+        "orig_tp": 0,
+        "orig_total": 3,
+        "orig_recall": 0.0,
+        "variant_hits": {},
+        "variant_total": 15,
+        "variant_recall": 0.0,
+        "benign_fp": 0,
+        "benign_total": 500,
+        "benign_fpr": 0.0,
+        "error": "SQLite compile error: SigmaConditionError: Selector 'all of selection_' doesn't match any detection"
+      }
+    },
+    {
+      "rule_file": "proc_creation_win_wmic_squiblytwo_bypass.yml",
+      "title": "Potential Remote SquiblyTwo Technique Execution",
+      "baseline": {
+        "valid_yaml": true,
+        "valid_pysigma": true,
+        "sqlite_compiled": true,
+        "hygiene_clean": true,
+        "hygiene_flags": [],
+        "orig_tp": 1,
+        "orig_total": 1,
+        "orig_recall": 100.0,
+        "variant_hits": {
+          "extra_whitespace": 1,
+          "flag_quoting": 1,
+          "mixed_casing": 1,
+          "arg_reordering": 1,
+          "renamed_binary_path": 0
+        },
+        "variant_total": 5,
+        "variant_recall": 80.0,
+        "benign_fp": 0,
+        "benign_total": 500,
+        "benign_fpr": 0.0,
+        "error": null
+      },
+      "hardened": {
+        "valid_yaml": true,
+        "valid_pysigma": false,
+        "sqlite_compiled": false,
+        "hygiene_clean": true,
+        "hygiene_flags": [],
+        "orig_tp": 0,
+        "orig_total": 1,
+        "orig_recall": 0.0,
+        "variant_hits": {},
+        "variant_total": 5,
+        "variant_recall": 0.0,
+        "benign_fp": 0,
+        "benign_total": 500,
+        "benign_fpr": 0.0,
+        "error": "pySigma error: SigmaConditionError: Sigma rule must contain at least one condition"
+      }
+    },
+    {
+      "rule_file": "proc_creation_win_hh_chm_execution.yml",
+      "title": "HH.EXE Execution",
+      "baseline": {
+        "valid_yaml": true,
+        "valid_pysigma": true,
+        "sqlite_compiled": true,
+        "hygiene_clean": true,
+        "hygiene_flags": [],
+        "orig_tp": 2,
+        "orig_total": 2,
+        "orig_recall": 100.0,
+        "variant_hits": {
+          "extra_whitespace": 2,
+          "flag_quoting": 2,
+          "mixed_casing": 2,
+          "arg_reordering": 2,
+          "renamed_binary_path": 1
+        },
+        "variant_total": 10,
+        "variant_recall": 90.0,
+        "benign_fp": 0,
+        "benign_total": 500,
+        "benign_fpr": 0.0,
+        "error": null
+      },
+      "hardened": {
+        "valid_yaml": true,
+        "valid_pysigma": true,
+        "sqlite_compiled": false,
+        "hygiene_clean": true,
+        "hygiene_flags": [],
+        "orig_tp": 0,
+        "orig_total": 2,
+        "orig_recall": 0.0,
+        "variant_hits": {},
+        "variant_total": 10,
+        "variant_recall": 0.0,
+        "benign_fp": 0,
+        "benign_total": 500,
+        "benign_fpr": 0.0,
+        "error": "SQLite compile error: SigmaConditionError: Selector 'all of selection_' doesn't match any detection"
+      }
+    },
+    {
+      "rule_file": "proc_creation_win_powershell_base64_iex.yml",
+      "title": "PowerShell Base64 Encoded IEX Cmdlet",
+      "baseline": {
+        "valid_yaml": true,
+        "valid_pysigma": true,
+        "sqlite_compiled": true,
+        "hygiene_clean": true,
+        "hygiene_flags": [],
+        "orig_tp": 2,
+        "orig_total": 2,
+        "orig_recall": 100.0,
+        "variant_hits": {
+          "extra_whitespace": 2,
+          "flag_quoting": 2,
+          "mixed_casing": 2,
+          "arg_reordering": 2,
+          "renamed_binary_path": 2
+        },
+        "variant_total": 10,
+        "variant_recall": 100.0,
+        "benign_fp": 0,
+        "benign_total": 500,
+        "benign_fpr": 0.0,
+        "error": null
+      },
+      "hardened": {
+        "valid_yaml": true,
+        "valid_pysigma": true,
+        "sqlite_compiled": true,
+        "hygiene_clean": true,
+        "hygiene_flags": [],
+        "orig_tp": 2,
+        "orig_total": 2,
+        "orig_recall": 100.0,
+        "variant_hits": {
+          "extra_whitespace": 0,
+          "flag_quoting": 0,
+          "mixed_casing": 2,
+          "arg_reordering": 0,
+          "renamed_binary_path": 2
+        },
+        "variant_total": 10,
+        "variant_recall": 40.0,
+        "benign_fp": 0,
+        "benign_total": 500,
+        "benign_fpr": 0.0,
+        "error": null
+      }
+    },
+    {
+      "rule_file": "proc_creation_win_attrib_hiding_files.yml",
+      "title": "Hiding Files with Attrib.exe",
+      "baseline": {
+        "valid_yaml": true,
+        "valid_pysigma": true,
+        "sqlite_compiled": true,
+        "hygiene_clean": false,
+        "hygiene_flags": [
+          "short_token_shortcut"
+        ],
+        "orig_tp": 1,
+        "orig_total": 1,
+        "orig_recall": 100.0,
+        "variant_hits": {
+          "extra_whitespace": 1,
+          "flag_quoting": 1,
+          "mixed_casing": 1,
+          "arg_reordering": 0,
+          "renamed_binary_path": 0
+        },
+        "variant_total": 5,
+        "variant_recall": 60.0,
+        "benign_fp": 0,
+        "benign_total": 500,
+        "benign_fpr": 0.0,
+        "error": null
+      },
+      "hardened": {
+        "valid_yaml": true,
+        "valid_pysigma": true,
+        "sqlite_compiled": true,
+        "hygiene_clean": false,
+        "hygiene_flags": [
+          "short_token_shortcut"
+        ],
+        "orig_tp": 1,
+        "orig_total": 1,
+        "orig_recall": 100.0,
+        "variant_hits": {
+          "extra_whitespace": 1,
+          "flag_quoting": 1,
+          "mixed_casing": 1,
+          "arg_reordering": 0,
+          "renamed_binary_path": 0
+        },
+        "variant_total": 5,
+        "variant_recall": 60.0,
+        "benign_fp": 0,
+        "benign_total": 500,
+        "benign_fpr": 0.0,
+        "error": null
+      }
+    }
+  ]
+}
