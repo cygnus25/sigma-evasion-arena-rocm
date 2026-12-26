@@ -2,7 +2,7 @@
 
 Offline purple-team detection engineering benchmark: audits real **`SigmaHQ/sigma`** Windows `process_creation` rules against 5 parser-equivalent syntax-normalization families purely offline in `pySigma` + `SQLite` (zero live execution, zero malware, zero external targets), then evaluates **Blue-Team LLM rule hardening** (`Qwen2.5-7B / 32B / 72B-Instruct`, AMD Instinct MI300X, `ROCm 10.2`) gated by real **Win2022 AD benign telemetry** (`NextronSystems/evtx-baseline` `v0.8.5`).
 
-![Sigma Evasion Arena: SigmaHQ brittleness by transform and CI-gated Blue LLM hardening](assets/sigma-evasion-arena-findings.svg)
+![Sigma Evasion Arena: SigmaHQ brittleness by transform and CI-gated Blue LLM hardening](assets/sigma-evasion-arena-findings.jpg)
 
 ## Real Telemetry Scope (Zero Synthetic Attacks)
 - **Attack pool scanned:** `299` real Windows `process_creation` (`EventID 1 / 4688`) events from `OTRF/Security-Datasets` and `sbousseaden/EVTX-ATTACK-SAMPLES`.
